@@ -1,0 +1,1055 @@
+/*
+ * ═══════════════════════════════════════════════════════════════
+ * APP VIEW SYSTEM — Admin Dashboard Stylesheet
+ * SaaS-style UI, fully scoped under #avs-admin-app
+ * ═══════════════════════════════════════════════════════════════
+ */
+
+/* ──────────────────────────────
+   1. CSS CUSTOM PROPERTIES
+   ────────────────────────────── */
+
+#avs-admin-app {
+    --avs-primary: #6366f1;
+    --avs-primary-hover: #4f46e5;
+    --avs-primary-light: rgba(99, 102, 241, 0.08);
+    --avs-primary-ring: rgba(99, 102, 241, 0.25);
+    --avs-gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+    --avs-header-bg: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #3730a3 100%);
+
+    --avs-text: #1e293b;
+    --avs-text-secondary: #64748b;
+    --avs-text-muted: #94a3b8;
+
+    --avs-bg: #f1f5f9;
+    --avs-card-bg: #ffffff;
+    --avs-border: #e2e8f0;
+    --avs-border-light: #f1f5f9;
+
+    --avs-success: #10b981;
+    --avs-success-bg: #ecfdf5;
+    --avs-success-border: #a7f3d0;
+    --avs-success-text: #065f46;
+
+    --avs-warning: #f59e0b;
+    --avs-warning-bg: #fffbeb;
+    --avs-warning-border: #fde68a;
+    --avs-warning-text: #92400e;
+
+    --avs-error: #ef4444;
+    --avs-error-bg: #fef2f2;
+    --avs-error-border: #fecaca;
+    --avs-error-text: #991b1b;
+
+    --avs-radius: 12px;
+    --avs-radius-sm: 8px;
+    --avs-radius-xs: 6px;
+    --avs-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+    --avs-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.07);
+    --avs-shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --avs-transition: 0.2s ease;
+    --avs-font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+/* ──────────────────────────────
+   2. BASE RESET (Scoped)
+   ────────────────────────────── */
+
+#avs-admin-app {
+    font-family: var(--avs-font);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--avs-text);
+    background: var(--avs-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    letter-spacing: -0.011em;
+    margin: 0 -20px;
+    min-height: calc(100vh - 32px);
+    display: flex;
+    flex-direction: column;
+}
+
+#avs-admin-app *,
+#avs-admin-app *::before,
+#avs-admin-app *::after {
+    box-sizing: border-box;
+}
+
+#avs-admin-app h1,
+#avs-admin-app h2,
+#avs-admin-app h3,
+#avs-admin-app h4 {
+    margin: 0;
+    padding: 0;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--avs-text);
+    letter-spacing: -0.02em;
+}
+
+#avs-admin-app p {
+    margin: 0;
+}
+
+/* ──────────────────────────────
+   3. HEADER
+   ────────────────────────────── */
+
+#avs-admin-app .avs-header {
+    background: var(--avs-header-bg);
+    color: #ffffff;
+    padding: 0;
+    position: relative;
+    z-index: 10;
+}
+
+#avs-admin-app .avs-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+#avs-admin-app .avs-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#avs-admin-app .avs-header-icon-wrap {
+    width: 42px;
+    height: 42px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#avs-admin-app .avs-header-icon-wrap .dashicons {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+    color: #ffffff;
+}
+
+#avs-admin-app .avs-header-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#avs-admin-app .avs-header-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+}
+
+#avs-admin-app .avs-header-badge {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+#avs-admin-app .avs-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Status Dot */
+#avs-admin-app .avs-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+#avs-admin-app .avs-dot-active {
+    background: var(--avs-success);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.35);
+}
+
+#avs-admin-app .avs-dot-inactive {
+    background: var(--avs-text-muted);
+    box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.3);
+}
+
+/* ──────────────────────────────
+   4. HORIZONTAL TABS (Sticky)
+   ────────────────────────────── */
+
+#avs-admin-app .avs-tabs-bar {
+    background: var(--avs-card-bg);
+    border-bottom: 1px solid var(--avs-border);
+    position: sticky;
+    top: 32px; /* WP admin bar */
+    z-index: 100;
+    box-shadow: var(--avs-shadow);
+}
+
+#avs-admin-app .avs-tabs-inner {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+#avs-admin-app .avs-tabs-inner::-webkit-scrollbar {
+    display: none;
+}
+
+#avs-admin-app .avs-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--avs-text-secondary);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--avs-transition);
+    font-family: var(--avs-font);
+    position: relative;
+}
+
+#avs-admin-app .avs-tab .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+}
+
+#avs-admin-app .avs-tab:hover {
+    color: var(--avs-primary);
+    background: var(--avs-primary-light);
+}
+
+#avs-admin-app .avs-tab.avs-tab-active {
+    color: var(--avs-primary);
+    border-bottom-color: var(--avs-primary);
+    font-weight: 600;
+}
+
+/* ──────────────────────────────
+   5. CONTENT AREA
+   ────────────────────────────── */
+
+#avs-admin-app .avs-content {
+    flex: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 28px 32px;
+}
+
+#avs-admin-app .avs-panel {
+    display: none;
+    animation: avsFadeIn 0.25s ease;
+}
+
+#avs-admin-app .avs-panel.avs-panel-active {
+    display: block;
+}
+
+@keyframes avsFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ──────────────────────────────
+   6. CARDS
+   ────────────────────────────── */
+
+#avs-admin-app .avs-card {
+    background: var(--avs-card-bg);
+    border: 1px solid var(--avs-border);
+    border-radius: var(--avs-radius);
+    margin-bottom: 20px;
+    box-shadow: var(--avs-shadow);
+    overflow: hidden;
+}
+
+#avs-admin-app .avs-card-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--avs-border-light);
+}
+
+#avs-admin-app .avs-card-header h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: -0.02em;
+}
+
+#avs-admin-app .avs-card-header p {
+    font-size: 13.5px;
+    color: var(--avs-text-secondary);
+    line-height: 1.55;
+    font-weight: 400;
+}
+
+#avs-admin-app .avs-card-body {
+    padding: 24px;
+}
+
+/* Notice Card */
+#avs-admin-app .avs-card-notice {
+    display: flex;
+    align-items: flex-start;
+    padding: 16px 24px;
+    gap: 14px;
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+#avs-admin-app .avs-card-notice > .dashicons {
+    color: #3b82f6;
+    flex-shrink: 0;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+}
+
+#avs-admin-app .avs-card-notice-locked {
+    background: #fef3c7;
+    border-color: #fde68a;
+}
+
+#avs-admin-app .avs-card-notice-locked > .dashicons {
+    color: #d97706;
+}
+
+#avs-admin-app .avs-notice-text strong {
+    display: block;
+    font-size: 13px;
+    color: #1e40af;
+    margin-bottom: 4px;
+}
+
+#avs-admin-app .avs-card-notice-locked .avs-notice-text strong {
+    color: #92400e;
+}
+
+#avs-admin-app .avs-notice-text p {
+    font-size: 12.5px;
+    color: #3b82f6;
+    line-height: 1.6;
+}
+
+#avs-admin-app .avs-card-notice-locked .avs-notice-text p {
+    color: #b45309;
+}
+
+/* ──────────────────────────────
+   7. FORM FIELDS
+   ────────────────────────────── */
+
+#avs-admin-app .avs-field {
+    margin-bottom: 20px;
+}
+
+#avs-admin-app .avs-field:last-child {
+    margin-bottom: 0;
+}
+
+#avs-admin-app .avs-field > label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--avs-text);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+}
+
+#avs-admin-app input[type="text"],
+#avs-admin-app select,
+#avs-admin-app textarea {
+    width: 100%;
+    border: 1px solid var(--avs-border);
+    border-radius: var(--avs-radius-sm);
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: var(--avs-font);
+    font-weight: 400;
+    color: var(--avs-text);
+    background: var(--avs-card-bg);
+    transition: border-color var(--avs-transition), box-shadow var(--avs-transition);
+    line-height: 1.5;
+    outline: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#avs-admin-app input[type="text"]:focus,
+#avs-admin-app select:focus,
+#avs-admin-app textarea:focus {
+    border-color: var(--avs-primary);
+    box-shadow: 0 0 0 3px var(--avs-primary-ring);
+}
+
+#avs-admin-app input[type="text"]::placeholder,
+#avs-admin-app textarea::placeholder {
+    color: var(--avs-text-muted);
+}
+
+#avs-admin-app textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+#avs-admin-app .avs-field-hint {
+    font-size: 12.5px;
+    color: var(--avs-text-muted);
+    margin-top: 8px;
+    line-height: 1.55;
+    font-weight: 400;
+}
+
+/* Input Group (with prefix) */
+#avs-admin-app .avs-input-group {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--avs-border);
+    border-radius: var(--avs-radius-sm);
+    overflow: hidden;
+    transition: border-color var(--avs-transition), box-shadow var(--avs-transition);
+    background: var(--avs-card-bg);
+}
+
+#avs-admin-app .avs-input-group:focus-within {
+    border-color: var(--avs-primary);
+    box-shadow: 0 0 0 3px var(--avs-primary-ring);
+}
+
+#avs-admin-app .avs-input-prefix {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    background: var(--avs-bg);
+    color: var(--avs-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    border-right: 1px solid var(--avs-border);
+    white-space: nowrap;
+    user-select: none;
+}
+
+#avs-admin-app .avs-input-group input[type="text"] {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    flex: 1;
+    min-width: 0;
+}
+
+#avs-admin-app .avs-input-group input[type="text"]:focus {
+    box-shadow: none !important;
+}
+
+/* Custom Select Dropdown */
+#avs-admin-app .avs-select-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+#avs-admin-app .avs-select-wrap::after {
+    content: ""; /* Custom drop-down chevron */
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+#avs-admin-app select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+}
+
+#avs-admin-app .avs-select-wrap select {
+    padding-right: 36px; /* Space for the arrow */
+}
+
+/* ──────────────────────────────
+   8. TOGGLE SWITCHES
+   ────────────────────────────── */
+
+#avs-admin-app .avs-toggles-group {
+    padding: 16px 24px;
+}
+
+#avs-admin-app .avs-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--avs-border-light);
+    gap: 16px;
+}
+
+#avs-admin-app .avs-toggle-row:first-child {
+    padding-top: 0;
+}
+
+#avs-admin-app .avs-toggle-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+#avs-admin-app .avs-toggle-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#avs-admin-app .avs-toggle-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--avs-text);
+    margin-bottom: 3px;
+    letter-spacing: -0.01em;
+}
+
+#avs-admin-app .avs-toggle-desc {
+    display: block;
+    font-size: 12.5px;
+    color: var(--avs-text-secondary);
+    line-height: 1.55;
+    font-weight: 400;
+}
+
+/* Switch Component */
+#avs-admin-app .avs-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+#avs-admin-app .avs-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+#avs-admin-app .avs-switch-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #cbd5e1;
+    border-radius: 24px;
+    transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.2s ease;
+}
+
+#avs-admin-app .avs-switch-slider::before {
+    content: "";
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+#avs-admin-app .avs-switch input:checked + .avs-switch-slider {
+    background: var(--avs-gradient);
+}
+
+#avs-admin-app .avs-switch input:checked + .avs-switch-slider::before {
+    transform: translateX(20px);
+}
+
+#avs-admin-app .avs-switch input:focus-visible + .avs-switch-slider {
+    box-shadow: 0 0 0 3px var(--avs-primary-ring);
+}
+
+/* ──────────────────────────────
+   9. BUTTONS
+   ────────────────────────────── */
+
+#avs-admin-app .avs-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--avs-font);
+    border-radius: var(--avs-radius-sm);
+    cursor: pointer;
+    transition: all var(--avs-transition);
+    border: none;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+#avs-admin-app .avs-btn .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+}
+
+/* Primary */
+#avs-admin-app .avs-btn-primary {
+    background: var(--avs-gradient);
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgba(99, 102, 241, 0.3);
+}
+
+#avs-admin-app .avs-btn-primary:hover {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+}
+
+#avs-admin-app .avs-btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 3px rgba(99, 102, 241, 0.3);
+}
+
+#avs-admin-app .avs-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Outline */
+#avs-admin-app .avs-btn-outline {
+    background: var(--avs-card-bg);
+    color: var(--avs-primary);
+    border: 1px solid var(--avs-border);
+}
+
+#avs-admin-app .avs-btn-outline:hover {
+    border-color: var(--avs-primary);
+    background: var(--avs-primary-light);
+}
+
+/* Button Spinner */
+#avs-admin-app .avs-btn-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: avsSpin 0.7s linear infinite;
+}
+
+#avs-admin-app .avs-btn-outline .avs-btn-spinner {
+    border-color: rgba(99, 102, 241, 0.2);
+    border-top-color: var(--avs-primary);
+}
+
+@keyframes avsSpin {
+    to { transform: rotate(360deg); }
+}
+
+#avs-admin-app .avs-btn.avs-btn-loading {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+/* ──────────────────────────────
+   10. TEST CONNECTION RESULT
+   ────────────────────────────── */
+
+#avs-admin-app .avs-test-result {
+    margin-top: 16px;
+}
+
+#avs-admin-app .avs-result-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: var(--avs-radius-sm);
+    border: 1px solid;
+    animation: avsFadeIn 0.25s ease;
+}
+
+#avs-admin-app .avs-result-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 1px;
+}
+
+/* Success */
+#avs-admin-app .avs-result-success {
+    background: var(--avs-success-bg);
+    border-color: var(--avs-success-border);
+    color: var(--avs-success-text);
+}
+
+#avs-admin-app .avs-result-success .avs-result-icon {
+    background: var(--avs-success);
+    color: #ffffff;
+}
+
+/* Warning */
+#avs-admin-app .avs-result-warning {
+    background: var(--avs-warning-bg);
+    border-color: var(--avs-warning-border);
+    color: var(--avs-warning-text);
+}
+
+#avs-admin-app .avs-result-warning .avs-result-icon {
+    background: var(--avs-warning);
+    color: #ffffff;
+}
+
+/* Error */
+#avs-admin-app .avs-result-error {
+    background: var(--avs-error-bg);
+    border-color: var(--avs-error-border);
+    color: var(--avs-error-text);
+}
+
+#avs-admin-app .avs-result-error .avs-result-icon {
+    background: var(--avs-error);
+    color: #ffffff;
+}
+
+#avs-admin-app .avs-result-text strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+#avs-admin-app .avs-result-text p {
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: 0.85;
+}
+
+/* ──────────────────────────────
+   11. CODE EDITORS
+   ────────────────────────────── */
+
+#avs-admin-app .avs-code-wrap {
+    padding: 0;
+}
+
+#avs-admin-app .avs-code-editor {
+    width: 100%;
+    min-height: 250px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 16px;
+    border: none;
+    border-radius: 0;
+    resize: vertical;
+    tab-size: 2;
+    background: #fafafa;
+    color: var(--avs-text);
+}
+
+#avs-admin-app .avs-code-editor:focus {
+    box-shadow: none;
+    border-color: transparent;
+}
+
+/* CodeMirror overrides */
+#avs-admin-app .CodeMirror {
+    height: 300px;
+    font-size: 13px;
+    line-height: 1.6;
+    border: none;
+    border-top: 1px solid var(--avs-border-light);
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* ──────────────────────────────
+   12. SAVE BAR (Sticky Bottom)
+   ────────────────────────────── */
+
+#avs-admin-app .avs-save-bar {
+    position: sticky;
+    bottom: 0;
+    background: var(--avs-card-bg);
+    border-top: 1px solid var(--avs-border);
+    z-index: 100;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+}
+
+#avs-admin-app .avs-save-inner {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 14px 32px;
+}
+
+#avs-admin-app .avs-save-status {
+    font-size: 13px;
+    font-weight: 500;
+    transition: color var(--avs-transition);
+}
+
+#avs-admin-app .avs-save-status.avs-status-unsaved {
+    color: var(--avs-warning);
+}
+
+#avs-admin-app .avs-save-status.avs-status-saved {
+    color: var(--avs-success);
+}
+
+/* ──────────────────────────────
+   13. TOAST NOTIFICATIONS
+   ────────────────────────────── */
+
+#avs-toast-container {
+    position: fixed;
+    top: 52px; /* below WP admin bar */
+    right: 24px;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+#avs-toast-container .avs-toast {
+    pointer-events: auto;
+    background: var(--avs-card-bg);
+    border-radius: var(--avs-radius-sm);
+    padding: 14px 20px;
+    box-shadow: var(--avs-shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 300px;
+    max-width: 420px;
+    border-left: 4px solid;
+    animation: avsSlideIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--avs-text);
+}
+
+#avs-toast-container .avs-toast-success {
+    border-left-color: var(--avs-success);
+}
+
+#avs-toast-container .avs-toast-error {
+    border-left-color: var(--avs-error);
+}
+
+#avs-toast-container .avs-toast-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+#avs-toast-container .avs-toast-success .avs-toast-icon {
+    background: var(--avs-success);
+}
+
+#avs-toast-container .avs-toast-error .avs-toast-icon {
+    background: var(--avs-error);
+}
+
+#avs-toast-container .avs-toast.avs-toast-exit {
+    animation: avsSlideOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes avsSlideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes avsSlideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* ──────────────────────────────
+   14. RESPONSIVE
+   ────────────────────────────── */
+
+/* Tablet-ish */
+@media (max-width: 960px) {
+    #avs-admin-app .avs-header-inner {
+        padding: 18px 20px;
+    }
+
+    #avs-admin-app .avs-content {
+        padding: 20px;
+    }
+
+    #avs-admin-app .avs-save-inner {
+        padding: 14px 20px;
+    }
+}
+
+/* WP admin mobile breakpoint */
+@media (max-width: 782px) {
+    #avs-admin-app {
+        margin: 0 -10px;
+    }
+
+    #avs-admin-app .avs-tabs-bar {
+        top: 46px; /* Mobile admin bar is 46px */
+    }
+
+    #avs-admin-app .avs-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    #avs-admin-app .avs-header-right {
+        align-self: flex-start;
+    }
+
+    #avs-admin-app .avs-tabs-inner {
+        padding: 0 12px;
+    }
+
+    #avs-admin-app .avs-tab {
+        padding: 12px 14px;
+        font-size: 12px;
+    }
+
+    #avs-admin-app .avs-tab .dashicons {
+        font-size: 14px;
+        width: 14px;
+        height: 14px;
+    }
+
+    #avs-admin-app .avs-content {
+        padding: 16px 12px;
+    }
+
+    #avs-admin-app .avs-card-header,
+    #avs-admin-app .avs-card-body {
+        padding: 16px;
+    }
+
+    #avs-admin-app .avs-toggles-group {
+        padding: 12px 16px;
+    }
+
+    #avs-admin-app .avs-save-inner {
+        padding: 12px 16px;
+    }
+
+    #avs-toast-container {
+        right: 12px;
+        left: 12px;
+    }
+
+    #avs-toast-container .avs-toast {
+        min-width: auto;
+        max-width: none;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+    #avs-admin-app .avs-tab .avs-tab-label {
+        display: none;
+    }
+
+    #avs-admin-app .avs-tab .dashicons {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+    }
+
+    #avs-admin-app .avs-tab {
+        padding: 14px 16px;
+    }
+
+    #avs-admin-app .avs-header-text {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    #avs-admin-app .avs-header-title {
+        font-size: 17px;
+    }
+
+    #avs-admin-app .avs-toggle-row {
+        gap: 12px;
+    }
+
+    #avs-admin-app .avs-card-notice {
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px 16px;
+    }
+}
